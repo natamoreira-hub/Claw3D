@@ -125,7 +125,7 @@ const OPENCLAW_CONTROL_UI_CLIENT_ID = "openclaw-control-ui";
 const OPENCLAW_WEBCHAT_UI_CLIENT_ID = "webchat-ui";
 
 const isAutoManagedAdapter = (adapterType: StudioGatewayAdapterType) =>
-  adapterType === "openclaw" || adapterType === "hermes" || adapterType === "demo";
+  adapterType === "openclaw" || adapterType === "hermes" || adapterType === "demo" || adapterType === "cli";
 
 export const resolveGatewayClientName = (
   adapterType: StudioGatewayAdapterType,
@@ -145,6 +145,7 @@ export const resolveInitialGatewayAutoConnectDelayMs = (
   switch (adapterType) {
     case "hermes":
     case "demo":
+    case "cli":
       return INITIAL_AUTO_CONNECT_DELAY_MS;
     default:
       return 0;
@@ -158,6 +159,7 @@ export const resolveInitialGatewayConnectAttemptCount = (
   switch (adapterType) {
     case "hermes":
     case "demo":
+    case "cli":
       return 2;
     default:
       if (hasConnectedOnce) return 1;
@@ -183,6 +185,7 @@ const normalizeLocalGatewayDefaults = (value: unknown): StudioGatewaySettings | 
   const token = typeof raw.token === "string" ? raw.token.trim() : "";
   const adapterType =
     raw.adapterType === "demo" ||
+    raw.adapterType === "cli" ||
     raw.adapterType === "hermes" ||
     raw.adapterType === "openclaw" ||
     raw.adapterType === "local" ||
@@ -962,6 +965,7 @@ export const useGatewayConnection = (
       const hello = client.getLastHello();
       const nextDetectedAdapterType =
         hello?.adapterType === "demo" ||
+        hello?.adapterType === "cli" ||
         hello?.adapterType === "hermes" ||
         hello?.adapterType === "openclaw" ||
         hello?.adapterType === "custom"

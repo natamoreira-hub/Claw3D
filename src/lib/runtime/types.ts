@@ -33,6 +33,7 @@ export type RuntimeProviderId =
   | "openclaw"
   | "hermes"
   | "demo"
+  | "cli"
   | "local"
   | "claw3d"
   | "custom";

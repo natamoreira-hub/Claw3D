@@ -3,6 +3,12 @@
 ## Overview
 Claw3D is a gateway-first Next.js application for visualizing and operating AI agents powered by OpenClaw using Three.JS framework.
 
+The optional local coding CLI adapter (`server/cli-gateway-adapter.js`) exposes installed Codex
+and Claude Code executables over a minimal gateway-compatible, loopback-only transport.
+It is an alternative backend, not part of the OpenClaw runtime. It runs coding tasks in
+an explicitly selected workspace, retains its own lightweight in-memory sessions, and
+is described in [coding CLI gateway setup](docs/coding-cli-gateway.md).
+
 It is the UI and proxy layer, not the OpenClaw runtime itself. OpenClaw remains the system of record for agents, sessions, and execution, while Claw3D provides:
 
 - an `/agents` workspace for chat, approvals, settings, and runtime monitoring,

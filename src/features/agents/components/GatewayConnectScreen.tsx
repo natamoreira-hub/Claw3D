@@ -50,6 +50,7 @@ export const GatewayConnectScreen = ({
   const tokenOptional =
     selectedAdapterType === "hermes" ||
     selectedAdapterType === "demo" ||
+    selectedAdapterType === "cli" ||
     selectedAdapterType === "local" ||
     selectedAdapterType === "claw3d" ||
     selectedAdapterType === "custom";
@@ -69,6 +70,9 @@ export const GatewayConnectScreen = ({
   );
   const useDemoPreset = () => {
     onAdapterTypeChange("demo");
+  };
+  const useCliPreset = () => {
+    onAdapterTypeChange("cli");
   };
   const useHermesPreset = () => {
     onAdapterTypeChange("hermes");
@@ -103,6 +107,8 @@ export const GatewayConnectScreen = ({
         return "OpenClaw is the provider-rich gateway path. Use this when you want upstream model/provider routing managed by OpenClaw itself.";
       case "hermes":
         return "Hermes is the agent runtime path with its own provider/account flow behind the gateway.";
+      case "cli":
+        return "Runs your installed Codex and Claude Code CLIs inside a chosen local project folder. Start the CLI gateway first; real tasks can edit code.";
       case "demo":
         return "Demo can fall back to a seeded main agent locally, or connect to the bundled mock gateway for streaming replies.";
       case "local":
@@ -289,6 +295,13 @@ export const GatewayConnectScreen = ({
             <button
               type="button"
               className="ui-btn-secondary px-3 py-1.5 text-[11px] font-semibold tracking-[0.05em]"
+              onClick={useCliPreset}
+            >
+              Codex + Claude Code
+            </button>
+            <button
+              type="button"
+              className="ui-btn-secondary px-3 py-1.5 text-[11px] font-semibold tracking-[0.05em]"
               onClick={useLocalPreset}
             >
               Local runtime
@@ -335,6 +348,15 @@ export const GatewayConnectScreen = ({
             <p className="mt-1 text-xs leading-snug text-muted-foreground">
               Run <span className="font-mono text-foreground">{localDemoCommand}</span> to start a built-in mock gateway with demo agents.
               Then choose <span className="font-mono text-foreground">Demo backend</span> and connect.
+            </p>
+          </div>
+          <div className="rounded-md border border-border bg-muted/30 px-3 py-3">
+            <p className="text-xs font-medium text-foreground">Use Codex and Claude Code locally</p>
+            <p className="mt-1 text-xs leading-snug text-muted-foreground">
+              Install and log in to both CLIs, then set <span className="font-mono text-foreground">CLAW3D_CLI_WORKSPACE</span> to
+              your project directory and run <span className="font-mono text-foreground">npm run cli-adapter</span>.
+              Select <span className="font-mono text-foreground">Codex + Claude Code</span> and connect to
+              <span className="font-mono text-foreground"> ws://127.0.0.1:18789</span>. This executes coding tasks locally.
             </p>
           </div>
           <div className="rounded-md border border-border bg-muted/30 px-3 py-3">

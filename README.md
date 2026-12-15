@@ -21,7 +21,7 @@ Instead of watching automation through dashboards and logs, you walk through a l
 
 If you want a personal, self-hosted workspace that turns your AI workforce into something you can actually _see_, this is it.
 
-Supported runtimes include: OpenClaw Gateway, Hermes, a direct HTTP `custom` runtime provider for orchestrator-backed stacks, and a built-in demo gateway for office exploration without a real agent framework.
+Supported runtimes include: local Codex and Claude Code CLIs (through the optional CLI adapter), OpenClaw Gateway, Hermes, a direct HTTP `custom` runtime provider for orchestrator-backed stacks, and a built-in demo gateway for office exploration without a real agent framework.
 
 [Website](https://www.claw3d.ai/) · [Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Tutorial](TUTORIAL.md) · [Getting Started](#quick-start) · [Runtime Profiles](docs/runtime-profiles.md) · [Multi-Agent Beta](docs/multi-agent-beta.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Discord](https://discord.gg/UzwNn5Zkhr)
 
@@ -46,6 +46,7 @@ Today it can sit on top of:
 
 - OpenClaw through the existing gateway flow
 - Hermes through the bundled WebSocket adapter
+- Codex CLI and Claude Code CLI through the loopback coding gateway
 - a direct HTTP `custom` runtime provider for orchestrator-backed stacks
 - a built-in demo gateway for office exploration without a real agent framework
 
@@ -91,6 +92,7 @@ Requirements:
 - One of:
   - a working OpenClaw installation with a reachable Gateway URL and token
   - Hermes with the bundled adapter
+  - installed Codex and/or Claude Code CLIs through the local coding adapter
   - the built-in demo gateway for local exploration
 
 Prerequisite:
@@ -111,7 +113,7 @@ npm run dev
 ```
 
 Then open `http://localhost:3000` and configure the gateway URL and token in Studio.
-Studio now also persists the selected backend mode (`OpenClaw`, `Hermes`, `Demo`, `Local`, `Claw3D`, or `Custom`) and
+Studio now also persists the selected backend mode (`OpenClaw`, `Hermes`, `Demo`, `Codex + Claude Code`, `Local`, `Claw3D`, or `Custom`) and
 shows the active backend reported by the connected gateway.
 
 ### Runtime profiles
@@ -164,6 +166,25 @@ ws://localhost:18789
 
 This starts a mock local gateway with demo agents, streaming chat, session previews, and office presence.
 In the connect screen, choose `Demo backend`, then connect.
+
+### Codex and Claude Code (local coding agents)
+
+Use the actual Codex and Claude Code CLIs as workers in the Claw3D office
+without an OpenClaw runtime. Install and authenticate both CLIs in Linux/WSL.
+In two terminals inside the Claw3D checkout:
+
+```bash
+CLAW3D_CLI_WORKSPACE=/absolute/path/to/a/trusted/project npm run cli-adapter
+```
+
+```bash
+npm run dev
+```
+
+Select **Codex + Claude Code**, connect to `ws://127.0.0.1:18789`, and
+open the **Coding Agents Floor**. Tasks are executed in the chosen project.
+This backend is loopback-only; use it only with workspaces you trust.
+See [local coding CLI setup and safety](docs/coding-cli-gateway.md).
 
 ### Hermes adapter
 
@@ -258,7 +279,7 @@ Common environment variables:
 - `CUSTOM_RUNTIME_ALLOWLIST` restricts which hosts `/api/runtime/custom` may fetch. If unset, it falls back to `UPSTREAM_ALLOWLIST`.
 - `NEXT_PUBLIC_GATEWAY_URL` provides the default upstream gateway URL when Studio settings are empty. **Note:** this is a build-time variable — changes require `npm run build` to take effect.
 - `CLAW3D_GATEWAY_URL` and `CLAW3D_GATEWAY_TOKEN` provide a runtime alternative to `NEXT_PUBLIC_GATEWAY_URL` that takes effect on server restart without a rebuild.
-- `CLAW3D_GATEWAY_ADAPTER_TYPE` can pair with `CLAW3D_GATEWAY_URL` to mark those runtime defaults as `openclaw`, `hermes`, `demo`, `local`, `claw3d`, or `custom`.
+- `CLAW3D_GATEWAY_ADAPTER_TYPE` can pair with `CLAW3D_GATEWAY_URL` to mark those runtime defaults as `openclaw`, `hermes`, `demo`, `cli`, `local`, `claw3d`, or `custom`.
 - If `CLAW3D_GATEWAY_URL` is not set, Studio can still surface local Hermes or demo adapter defaults from `HERMES_ADAPTER_PORT` / `DEMO_ADAPTER_PORT`.
 - OpenClaw file defaults still come from `~/.openclaw/openclaw.json` when present.
 - `OPENCLAW_STATE_DIR` and `OPENCLAW_CONFIG_PATH` override the default OpenClaw paths.
@@ -271,6 +292,7 @@ See [`.env.example`](.env.example) for the full local development template.
 
 - `npm run dev` starts the Studio dev server.
 - `npm run hermes-adapter` starts the Hermes WebSocket adapter.
+- `npm run cli-adapter` starts the local Codex + Claude Code coding gateway.
 - `npm run demo-gateway` starts the built-in mock gateway for demo mode.
 - `npm run build` builds the production Next.js app.
 - `npm run start` starts the production server.

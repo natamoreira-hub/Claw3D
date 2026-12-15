@@ -17,6 +17,7 @@ describe("office floor registry", () => {
       "lobby",
       "openclaw-ground",
       "hermes-first",
+      "cli-studio",
       "local-runtime",
       "claw3d-runtime",
       "custom-second",
@@ -44,10 +45,16 @@ describe("office floor registry", () => {
       "lobby",
       "openclaw-ground",
       "hermes-first",
+      "cli-studio",
       "local-runtime",
       "claw3d-runtime",
       "custom-second",
     ]);
+  });
+
+  it("provides a dedicated floor for the coding CLIs", () => {
+    expect(listOfficeFloorsForProvider("cli").map((floor) => floor.id)).toEqual(["cli-studio"]);
+    expect(getOfficeFloor("cli-studio").runtimeProfileId).toBe("cli-default");
   });
 
   it("lists floors for a provider", () => {
@@ -64,6 +71,7 @@ describe("office floor registry", () => {
       "lobby",
       "openclaw-ground",
       "hermes-first",
+      "cli-studio",
       "local-runtime",
       "claw3d-runtime",
       "custom-second",

@@ -1,6 +1,7 @@
 export type FloorProvider =
   | "openclaw"
   | "hermes"
+  | "cli"
   | "paperclip"
   | "custom"
   | "demo"
@@ -12,6 +13,7 @@ export type FloorId =
   | "lobby"
   | "openclaw-ground"
   | "hermes-first"
+  | "cli-studio"
   | "local-runtime"
   | "claw3d-runtime"
   | "custom-second"
@@ -66,6 +68,17 @@ export const OFFICE_FLOORS: readonly FloorDefinition[] = [
     enabled: true,
     sortOrder: 20,
     runtimeProfileId: "hermes-default",
+  },
+  {
+    id: "cli-studio",
+    label: "Coding Agents Floor",
+    shortLabel: "Codex + Claude",
+    provider: "cli",
+    kind: "runtime",
+    zone: "building",
+    enabled: true,
+    sortOrder: 24,
+    runtimeProfileId: "cli-default",
   },
   {
     id: "local-runtime",

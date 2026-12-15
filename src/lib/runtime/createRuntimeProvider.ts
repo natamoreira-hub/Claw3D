@@ -1,6 +1,7 @@
 import { CustomRuntimeProvider } from "@/lib/runtime/custom/provider";
 import type { GatewayClient } from "@/lib/gateway/GatewayClient";
 import { DemoRuntimeProvider } from "@/lib/runtime/demo/provider";
+import { CliRuntimeProvider } from "@/lib/runtime/cli/provider";
 import { HermesRuntimeProvider } from "@/lib/runtime/hermes/provider";
 import { OpenClawRuntimeProvider } from "@/lib/runtime/openclaw/provider";
 import type { RuntimeProvider } from "@/lib/runtime/types";
@@ -35,6 +36,8 @@ export const createRuntimeProvider = (
       });
     case "demo":
       return new DemoRuntimeProvider(client);
+    case "cli":
+      return new CliRuntimeProvider(client);
     case "hermes":
       return new HermesRuntimeProvider(client);
     case "openclaw":

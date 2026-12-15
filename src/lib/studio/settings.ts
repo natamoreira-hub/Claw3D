@@ -35,6 +35,7 @@ export type StudioGatewayAdapterType =
   | "openclaw"
   | "hermes"
   | "demo"
+  | "cli"
   | "local"
   | "claw3d"
   | "custom";
@@ -42,6 +43,7 @@ export const STUDIO_GATEWAY_ADAPTER_TYPES = [
   "openclaw",
   "hermes",
   "demo",
+  "cli",
   "local",
   "claw3d",
   "custom",
@@ -937,6 +939,7 @@ const normalizeGatewayAdapterType = (
   const adapterType = coerceString(value).toLowerCase();
   if (
     adapterType === "demo" ||
+    adapterType === "cli" ||
     adapterType === "hermes" ||
     adapterType === "openclaw" ||
     adapterType === "local" ||
@@ -976,6 +979,7 @@ export const resolveDefaultStudioGatewayProfile = (
       return { url: DEFAULT_CUSTOM_RUNTIME_URL, token: "" };
     case "hermes":
     case "demo":
+    case "cli":
       return { url: DEFAULT_LOCAL_ADAPTER_GATEWAY_URL, token: "" };
     case "openclaw":
     default:

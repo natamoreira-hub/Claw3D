@@ -27,6 +27,7 @@ const PROVIDER_LABEL: Record<FloorProvider, string> = {
   demo: "Demo",
   openclaw: "OpenClaw",
   hermes: "Hermes",
+  cli: "Codex + Claude",
   paperclip: "Paperclip",
   custom: "Custom",
   local: "Local",
